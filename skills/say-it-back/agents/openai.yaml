@@ -1,0 +1,6 @@
+interface:
+  display_name: "复述需求"
+  short_description: "用自己的话复述目标和限制，遇到关键歧义时举一个具体例子来确认"
+  default_prompt: "用 $say-it-back 复述我的需求，看看有没有会影响结果的理解分歧。"
+policy:
+  allow_implicit_invocation: false
