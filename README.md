@@ -37,7 +37,7 @@ npx skills add DerekYRC/super-agent-craft --skill follow-the-code -a codex -g
 
 </details>
 
-## Skills by stage
+## Skills at a Glance
 
 Use any skill on its own. Expand a row for a worked example and an install command. The examples use `$` in Codex. In Claude Code, use `/` instead.
 
