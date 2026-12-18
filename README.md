@@ -10,13 +10,13 @@
 npx skills add DerekYRC/super-agent-craft
 ```
 
-只安装「复述需求」到当前项目的 Codex 环境，可以直接指定名称和助手。加上 `-g` 即可在所有项目中使用。
+要在当前项目中为 Codex 安装 `say-it-back`，运行下面的命令。加上 `-g` 即可在所有项目中使用。
 
 ```sh
 npx skills add DerekYRC/super-agent-craft --skill say-it-back -a codex
 ```
 
-## [say-it-back](skills/say-it-back/SKILL.md) · 复述需求
+## [say-it-back](skills/say-it-back/SKILL.md)
 
 聊了几轮、改过主意，或者刚用语音讲完一大段想法时，可以让 AI 先说一遍它听懂了什么。
 
