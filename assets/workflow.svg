@@ -31,7 +31,7 @@
     <g class="icon"><rect x="-23" y="-23" width="46" height="46" rx="11"/><path d="M-8-6v12M-8 0H3q5 0 5-5v-1"/><circle cx="-8" cy="-9" r="3"/><circle cx="-8" cy="9" r="3"/><circle cx="8" cy="-9" r="3"/></g>
     <text class="heading" x="38" y="8">Analyze</text>
     <path class="next" d="M161 0H305m-8-6 8 6-8 6"/>
-    <path class="branch" d="M0 25V45q0 9 10 9h8"/><text class="skill" x="27" y="60">trace-flow</text>
+    <path class="branch" d="M0 25V45q0 9 10 9h8"/><text class="skill" x="27" y="60">follow-the-code</text>
     <path class="branch" d="M0 25V79q0 9 10 9h8"/><text class="skill" x="27" y="94">check-impact</text>
     <path class="branch" d="M0 25V113q0 9 10 9h8"/><text class="skill" x="27" y="128">check-compatibility</text>
   </g>

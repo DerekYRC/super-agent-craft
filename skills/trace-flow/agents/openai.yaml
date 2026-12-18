@@ -1,4 +1,0 @@
-interface:
-  display_name: "trace-flow"
-  short_description: "Follow a request or event through the codebase"
-  default_prompt: "Use $trace-flow to trace this operation from its entry point to its final effect, with source locations."

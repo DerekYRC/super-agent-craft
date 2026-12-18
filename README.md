@@ -25,14 +25,14 @@ Try `$say-it-back` in **Codex** or `/say-it-back` in **Claude Code**.
 <details>
 <summary>Install one skill, choose an agent, or install globally</summary>
 
-- `--skill trace-flow` selects a single skill.
+- `--skill follow-the-code` selects a single skill.
 - `-a codex` or `-a claude-code` selects an agent.
 - `-g` makes the skill available across projects.
 
-For example, install `trace-flow` globally for Codex.
+For example, install `follow-the-code` globally for Codex.
 
 ```sh
-npx skills add DerekYRC/super-agent-craft --skill trace-flow -a codex -g
+npx skills add DerekYRC/super-agent-craft --skill follow-the-code -a codex -g
 ```
 
 </details>
@@ -90,19 +90,19 @@ npx skills add DerekYRC/super-agent-craft --skill first-principles
 </details>
 
 <details>
-<summary><code>trace-flow</code> · Trace a request across calls and queues to its final effect</summary>
+<summary><code>follow-the-code</code> · Trace a request across calls and queues to its final effect</summary>
 
-> `$trace-flow` Follow an order cancellation from the API to the SMS worker. Where can a reminder still go out?
+> `$follow-the-code` Follow an order cancellation from the API to the SMS worker. Where can a reminder still go out?
 
 The agent follows one order ID through the entry point, state changes, queue, and worker. It looks for the branch that decides whether to send the text. For instance, if the order status was checked when the job was queued, does the worker check it again before a retry?
 
 Each key step links to a file, line, and symbol. For asynchronous or multi-component flows, the agent adds a Mermaid sequence diagram. It distinguishes observed behavior from paths inferred from code and flags any missing links.
 
 ```sh
-npx skills add DerekYRC/super-agent-craft --skill trace-flow
+npx skills add DerekYRC/super-agent-craft --skill follow-the-code
 ```
 
-[View instructions](skills/trace-flow/SKILL.md)
+[View instructions](skills/follow-the-code/SKILL.md)
 
 </details>
 

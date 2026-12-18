@@ -25,14 +25,14 @@ npx skills add DerekYRC/super-agent-craft
 <details>
 <summary>单独安装、指定助手和全局安装</summary>
 
-- `--skill trace-flow` 只安装指定的 Skill。
+- `--skill follow-the-code` 只安装指定的 Skill。
 - `-a codex` 或 `-a claude-code` 选择要使用的编程助手。
 - `-g` 在所有项目中使用。
 
-例如，为 Codex 全局安装 `trace-flow`。
+例如，为 Codex 全局安装 `follow-the-code`。
 
 ```sh
-npx skills add DerekYRC/super-agent-craft --skill trace-flow -a codex -g
+npx skills add DerekYRC/super-agent-craft --skill follow-the-code -a codex -g
 ```
 
 </details>
@@ -90,19 +90,19 @@ npx skills add DerekYRC/super-agent-craft --skill first-principles
 </details>
 
 <details>
-<summary><code>trace-flow</code> · 追踪请求或事件的执行路径，定位关键代码和最终结果</summary>
+<summary><code>follow-the-code</code> · 追踪请求或事件的执行路径，定位关键代码和最终结果</summary>
 
-> `$trace-flow` 从取消订单的接口一路跟到短信任务。订单已经取消，提醒还可能在哪一步发出去？
+> `$follow-the-code` 从取消订单的接口一路跟到短信任务。订单已经取消，提醒还可能在哪一步发出去？
 
 用同一个订单 ID 串起接口调用、状态变更、消息入队和消费过程，找出哪一步决定是否发送短信。例如，任务入队时检查了订单状态，重试发送前还会再查一次吗？
 
 每个关键步骤都标出源码文件、行号和函数名。跨组件或异步流程会附上 Mermaid 时序图，并标明哪些行为有运行记录佐证，哪些来自代码推断，线索在哪里中断。
 
 ```sh
-npx skills add DerekYRC/super-agent-craft --skill trace-flow
+npx skills add DerekYRC/super-agent-craft --skill follow-the-code
 ```
 
-[查看完整指令](skills/trace-flow/SKILL.md)
+[查看完整指令](skills/follow-the-code/SKILL.md)
 
 </details>
 

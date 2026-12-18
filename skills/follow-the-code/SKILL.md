@@ -1,9 +1,9 @@
 ---
-name: trace-flow
+name: follow-the-code
 description: Trace how a request, command, or event travels through an existing codebase. Use to explain a business workflow, locate a handoff, or show which code produces an observed result.
 ---
 
-# Trace flow
+# Follow the code
 
 Pick one concrete input and a finish line, such as "the worker records payment", using the user's scenario. State which revision and configuration you followed when they affect routing.
 
