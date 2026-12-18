@@ -1,0 +1,4 @@
+interface:
+  display_name: "first-principles"
+  short_description: "从基础事实出发，区分假设与约束，重新推导问题的根因和解决方案"
+  default_prompt: "用 $first-principles 检查我的假设，基于已知事实重新推导解决方案。"

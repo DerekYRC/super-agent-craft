@@ -1,0 +1,4 @@
+interface:
+  display_name: "adversarial-review"
+  short_description: "多角度审查代码中的边界条件、稳定性和数据一致性风险，按影响排序"
+  default_prompt: "用 $adversarial-review 审查当前分支的改动，按风险列出发现，先不要改代码。"

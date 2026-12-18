@@ -1,47 +1,80 @@
 # Super Agent Craft
 
-这里收录我在日常开发中使用和打磨的 Agent Skills。每个 Skill 都可以单独安装。
+**English** · [简体中文](README.zh.md)
 
-## 安装
+Three skills for working with coding agents. Use them independently or follow a feature from the first conversation through code review.
 
-在项目目录运行下面的命令，按提示选择要使用的编程助手。
+| When you want to… | Skill | What you get |
+| --- | --- | --- |
+| Check that the agent understood the request | [say-it-back](skills/say-it-back/SKILL.md) | A short restatement and, if needed, one question about a concrete case |
+| Challenge a proposed solution | [first-principles](skills/first-principles/SKILL.md) | An alternative derived from the facts and constraints, compared with the original proposal |
+| Review a change before merging | [adversarial-review](skills/adversarial-review/SKILL.md) | Findings ranked by impact, with locations and suggested fixes |
+
+## Install
+
+Run the [Skills CLI](https://github.com/vercel-labs/skills) in your project to choose skills and agents.
 
 ```sh
 npx skills add DerekYRC/super-agent-craft
 ```
 
-要在当前项目中为 Codex 安装 `say-it-back`，运行下面的命令。加上 `-g` 即可在所有项目中使用。
+To install just one skill, pick a command below. Add `-a codex` or `-a claude-code` to select a specific agent. Add `-g` to install for all projects.
 
 ```sh
-npx skills add DerekYRC/super-agent-craft --skill say-it-back -a codex
+npx skills add DerekYRC/super-agent-craft --skill say-it-back
+npx skills add DerekYRC/super-agent-craft --skill first-principles
+npx skills add DerekYRC/super-agent-craft --skill adversarial-review
 ```
 
-## [say-it-back](skills/say-it-back/SKILL.md)
+## Try the skills
 
-聊了几轮、改过主意，或者刚用语音讲完一大段想法时，可以让 AI 先说一遍它听懂了什么。
+Use `$skill-name` in Codex and `/skill-name` in Claude Code. The examples below use Codex.
 
-在 Codex 中输入 `$say-it-back`，在 Claude Code 中输入 `/say-it-back`。可以直接接着前面的对话使用，也可以附上需求。
+### say-it-back
 
-**你**
+After a long conversation, type `$say-it-back` on its own. You can also include the request in the same message.
 
-> $say-it-back 客户取消订单后还会收到提醒，可能是缓存没清。这次只处理短信，邮件照旧。
-
-**AI**
-
-> 订单取消后要停发这笔订单的短信提醒，邮件保持原样。缓存是目前的猜测，原因还没确定。
+> **You**
 >
-> 如果订单取消时短信已经排队，但还没发出去，也要拦下吗？
+> $say-it-back Customers still get reminders after canceling an order. I suspect stale cache entries. For now, change SMS only. Leave email alone.
 
-需求明确时，AI 可以用一句话复述后停下。遇到会改变结果的歧义，它会挑最关键的一点，用具体场景提问。这个 Skill 不会开始制订方案或修改代码。
+> **Agent**
+>
+> Stop SMS reminders for canceled orders and keep email behavior unchanged. The cache is a possible cause. If a text is already queued when the order is canceled, should we block it too?
 
-灵感来自 Lauren Tan（[@poteto](https://x.com/poteto)）的 [in-your-own-words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md)。这个版本增加了对最新决定、未经确认的假设和边界场景的检查。许可见 [MIT License](skills/say-it-back/LICENSE)。
+The agent stops here. If the request is already clear, a single sentence may be enough.
 
-## 添加新的 Skill
+### first-principles
 
-在 `skills/` 下为每个 Skill 建一个独立目录，例如 `skills/my-skill/SKILL.md`。文件开头的 `name` 与目录名保持一致，在 `description` 中说明用途和适用场景。
+> $first-principles Our order history page is slow. Before we add Redis, what evidence would tell us where the time goes?
 
-在仓库根目录运行下面的命令，确认 [Skills CLI](https://github.com/vercel-labs/skills) 能发现新增的 Skill。
+The agent identifies assumptions, challenges them, establishes the facts, derives a solution, and compares it with the original proposal. For example, checking how many queries the page runs can distinguish a slow query from a separate query for each order.
+
+Use `enable first principles` and `disable first principles` to turn the framework on and off within a conversation.
+
+### adversarial-review
+
+> $adversarial-review Run a quick review of the reminder changes on this branch. Focus on cancellations and retries.
+
+The agent reports findings without editing code. The six review areas are boundary conditions, security, performance, data consistency, error handling, and concurrency.
+
+| Review | Prompt phrase | Parallel agents requested |
+| --- | --- | --- |
+| Quick | `quick adversarial review` | 2–3 |
+| Standard | `adversarial review` | 6 |
+| Deep | `deep adversarial review` | 12–18, plus cross-checks |
+
+Parallel reviews depend on the agent's support for subagents and its concurrency limits.
+
+## Add a skill
+
+Create `skills/<name>/SKILL.md`. Match the frontmatter `name` to the directory name and explain when to use the skill in `description`. From the repository root, verify that the CLI discovers it.
 
 ```sh
 npx skills add . --list
 ```
+
+## Credits and licenses
+
+- `say-it-back` builds on Lauren Tan’s [in-your-own-words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md) and adds checks for changing decisions, assumptions, and ambiguous outcomes. [MIT](skills/say-it-back/LICENSE)
+- [first-principles](skills/first-principles/LICENSE) and [adversarial-review](skills/adversarial-review/LICENSE) retain their Apache 2.0 licenses and original instructions from [agent-thinking-skills](https://github.com/DerekYRC/agent-thinking-skills/tree/286bb8187120471ee57de445ac293b8ee607190e). The original plugin hooks and custom OpenCode commands remain in that repository.
