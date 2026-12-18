@@ -1,0 +1,4 @@
+interface:
+  display_name: "check-benchmarks"
+  short_description: "Check whether a performance claim holds up"
+  default_prompt: "Use $check-benchmarks to audit these results for correctness, fair comparisons, and measurement noise."

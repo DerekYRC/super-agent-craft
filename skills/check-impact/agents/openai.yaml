@@ -1,0 +1,4 @@
+interface:
+  display_name: "check-impact"
+  short_description: "Find what a change could break and how to test it"
+  default_prompt: "Use $check-impact to trace who depends on the behavior I am changing and prioritize regression tests."

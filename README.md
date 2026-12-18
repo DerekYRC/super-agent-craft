@@ -2,12 +2,17 @@
 
 **English** · [简体中文](README.zh.md)
 
-Three skills for working with coding agents. Use them independently or follow a feature from the first conversation through code review.
+Eight skills for coding agents, from clarifying a request to checking a release. Select a skill to read its instructions.
 
-| When you want to… | Skill | What you get |
+| Goal | Skill | Result |
 | --- | --- | --- |
-| Check that the agent understood the request | [say-it-back](skills/say-it-back/SKILL.md) | A short restatement and, if needed, one question about a concrete case |
-| Challenge a proposed solution | [first-principles](skills/first-principles/SKILL.md) | An alternative derived from the facts and constraints, compared with the original proposal |
+| Check the agent’s understanding | [say-it-back](skills/say-it-back/SKILL.md) | A short restatement and one question if the outcome is ambiguous |
+| Challenge a proposed solution | [first-principles](skills/first-principles/SKILL.md) | A solution derived from facts and constraints, compared with the original proposal |
+| Understand how something works today | [trace-flow](skills/trace-flow/SKILL.md) | The path from trigger to final effect, with file and line references |
+| Find what a change could break | [check-impact](skills/check-impact/SKILL.md) | Affected callers, likely regressions, and focused tests |
+| Plan a rolling release | [check-compatibility](skills/check-compatibility/SKILL.md) | A version matrix, upgrade order, and rollback conditions |
+| Verify a fix or feature | [prove-it-works](skills/prove-it-works/SKILL.md) | Expected and observed results for each acceptance criterion |
+| Evaluate a speed or throughput claim | [check-benchmarks](skills/check-benchmarks/SKILL.md) | Recomputed metrics and a verdict on the comparison |
 | Review a change before merging | [adversarial-review](skills/adversarial-review/SKILL.md) | Findings ranked by impact, with locations and suggested fixes |
 
 ## Install
@@ -23,6 +28,11 @@ To install just one skill, pick a command below. Add `-a codex` or `-a claude-co
 ```sh
 npx skills add DerekYRC/super-agent-craft --skill say-it-back
 npx skills add DerekYRC/super-agent-craft --skill first-principles
+npx skills add DerekYRC/super-agent-craft --skill trace-flow
+npx skills add DerekYRC/super-agent-craft --skill check-impact
+npx skills add DerekYRC/super-agent-craft --skill check-compatibility
+npx skills add DerekYRC/super-agent-craft --skill prove-it-works
+npx skills add DerekYRC/super-agent-craft --skill check-benchmarks
 npx skills add DerekYRC/super-agent-craft --skill adversarial-review
 ```
 
@@ -52,6 +62,36 @@ The agent identifies assumptions, challenges them, establishes the facts, derive
 
 Use `enable first principles` and `disable first principles` to turn the framework on and off within a conversation.
 
+### trace-flow
+
+> $trace-flow Follow an order cancellation from the API to the SMS worker. Where can a reminder still go out?
+
+The trace follows a single order across the queue, links each handoff to source code, and marks where runtime evidence ends. For asynchronous workflows, it includes a sequence diagram.
+
+### check-impact
+
+> $check-impact We plan to rename `order_id` to `orderId` in cancellation events. Which workflows should we retest first?
+
+The report connects each changed assumption to a caller and a concrete failure. For example, a worker might acknowledge an event but leave the canceled order in its reminder queue.
+
+### check-compatibility
+
+> $check-compatibility Can we deploy the new event producer before the workers? What happens to queued messages if we roll back?
+
+The agent checks old and new producers against both worker versions. Failing pairs show which version must ship first and when it is safe to remove support for an older format.
+
+### prove-it-works
+
+> $prove-it-works Verify that an export of five orders with a page size of two includes every order exactly once.
+
+The agent reads the exported file and compares its rows with the input. A passing test that only covers full pages leaves the last partial page unverified.
+
+### check-benchmarks
+
+> $check-benchmarks The new version handled 25% more requests per second. Does that still hold if we count only correct responses?
+
+The agent recalculates correct responses per second, compares error rates and run-to-run variation, and flags differences in workload or setup that limit the conclusion.
+
 ### adversarial-review
 
 > $adversarial-review Run a quick review of the reminder changes on this branch. Focus on cancellations and retries.
@@ -73,8 +113,3 @@ Create `skills/<name>/SKILL.md`. Match the frontmatter `name` to the directory n
 ```sh
 npx skills add . --list
 ```
-
-## Credits and licenses
-
-- `say-it-back` builds on Lauren Tan’s [in-your-own-words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md) and adds checks for changing decisions, assumptions, and ambiguous outcomes. [MIT](skills/say-it-back/LICENSE)
-- [first-principles](skills/first-principles/LICENSE) and [adversarial-review](skills/adversarial-review/LICENSE) retain their Apache 2.0 licenses and original instructions from [agent-thinking-skills](https://github.com/DerekYRC/agent-thinking-skills/tree/286bb8187120471ee57de445ac293b8ee607190e). The original plugin hooks and custom OpenCode commands remain in that repository.

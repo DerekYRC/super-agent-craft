@@ -1,0 +1,4 @@
+interface:
+  display_name: "check-compatibility"
+  short_description: "Check whether old and new versions work together"
+  default_prompt: "Use $check-compatibility to test mixed versions of this change and identify a safe rollout and rollback order."

@@ -2,12 +2,17 @@
 
 [English](README.md) · **简体中文**
 
-这里收录了三个与 AI 编程助手协作的 Skill。可以单独使用，也可以在同一个功能的需求讨论、方案设计和代码审查阶段依次使用。
+这八个 Skill 可以单独使用。按你当前想解决的问题选择，点击名称即可查看完整指令。
 
 | 使用场景 | Skill | 你会得到什么 |
 | --- | --- | --- |
-| 确认 AI 是否理解了需求 | [say-it-back](skills/say-it-back/SKILL.md) | 简短的需求复述。有关键歧义时，AI 会举一个具体例子提问 |
-| 检查方案背后的假设 | [first-principles](skills/first-principles/SKILL.md) | 从事实和约束重新推导的方案，以及与原方案的比较 |
+| 确认双方理解一致 | [say-it-back](skills/say-it-back/SKILL.md) | 简述需求，有歧义时用具体例子提问 |
+| 检查方案背后的假设 | [first-principles](skills/first-principles/SKILL.md) | 从事实和约束重新推导方案，并与原方案比较 |
+| 看懂当前业务流程 | [trace-flow](skills/trace-flow/SKILL.md) | 从入口到最终结果的调用链和源码位置 |
+| 评估改动会影响哪里 | [check-impact](skills/check-impact/SKILL.md) | 受影响的调用方、可能的回归和优先测试项 |
+| 安排新旧版本切换 | [check-compatibility](skills/check-compatibility/SKILL.md) | 版本兼容矩阵、升级顺序和回滚条件 |
+| 验收修复或新功能 | [prove-it-works](skills/prove-it-works/SKILL.md) | 每项验收条件的预期、实测结果和验证证据 |
+| 核实性能优化结论 | [check-benchmarks](skills/check-benchmarks/SKILL.md) | 重新计算的指标和对比较结果的判断 |
 | 合并前检查代码改动 | [adversarial-review](skills/adversarial-review/SKILL.md) | 按影响程度排序的审查报告，包含问题位置和修改建议 |
 
 ## 安装
@@ -23,6 +28,11 @@ npx skills add DerekYRC/super-agent-craft
 ```sh
 npx skills add DerekYRC/super-agent-craft --skill say-it-back
 npx skills add DerekYRC/super-agent-craft --skill first-principles
+npx skills add DerekYRC/super-agent-craft --skill trace-flow
+npx skills add DerekYRC/super-agent-craft --skill check-impact
+npx skills add DerekYRC/super-agent-craft --skill check-compatibility
+npx skills add DerekYRC/super-agent-craft --skill prove-it-works
+npx skills add DerekYRC/super-agent-craft --skill check-benchmarks
 npx skills add DerekYRC/super-agent-craft --skill adversarial-review
 ```
 
@@ -52,6 +62,36 @@ AI 会识别假设、逐一质疑、确认事实、推导方案，再与原方�
 
 在同一段对话中，可以用 `enable first principles` 开启持续模式，用 `disable first principles` 关闭。
 
+### trace-flow
+
+> $trace-flow 从取消订单的接口一路跟到短信任务，看看提醒在哪一步仍有可能发出去。
+
+沿着同一笔订单追踪消息，标出各次交接的源码位置，区分实际观察和代码推断。遇到异步流程时会画出时序图。
+
+### check-impact
+
+> $check-impact 准备把取消事件里的 `order_id` 改成 `orderId`，哪些流程最需要回归测试？
+
+把字段变更、依赖方和用户可见的后果连起来。例如，消费者可能确认收到事件，却没有从提醒队列里移除已取消的订单。
+
+### check-compatibility
+
+> $check-compatibility 能先升级事件生产者，再升级消费者吗？回滚时，积压的消息怎么办？
+
+分别检查新旧生产者和消费者的组合，根据不兼容的组合安排升级顺序，判断何时可以移除旧格式支持。
+
+### prove-it-works
+
+> $prove-it-works 每页两条，导出五笔订单。请验证每笔订单都出现且只出现一次。
+
+读取导出文件，逐条核对输入记录。即使整页用例都通过，也要单独验证最后一个不满页的批次。
+
+### check-benchmarks
+
+> $check-benchmarks 新版每秒处理的请求多了 25%。只算结果正确的请求，还能得出这个结论吗？
+
+重新计算有效吞吐量，比较错误率和多轮测试的波动，指出哪些负载或环境差异可能影响结论。
+
 ### adversarial-review
 
 > $adversarial-review 对当前分支的提醒功能改动做一次 quick review，重点检查取消订单和重试的场景。
@@ -73,8 +113,3 @@ AI 会输出审查报告，保留代码原样。审查覆盖边界条件、安�
 ```sh
 npx skills add . --list
 ```
-
-## 来源与许可
-
-- `say-it-back` 源自 Lauren Tan 的 [in-your-own-words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md)，增加了对最新决定、未确认的假设和边界场景的检查。许可见 [MIT](skills/say-it-back/LICENSE)。
-- [first-principles](skills/first-principles/LICENSE) 和 [adversarial-review](skills/adversarial-review/LICENSE) 从 [agent-thinking-skills](https://github.com/DerekYRC/agent-thinking-skills/tree/286bb8187120471ee57de445ac293b8ee607190e) 迁入，保留了原始指令和 Apache 2.0 许可。插件钩子与 OpenCode 专用命令仍在原仓库。
