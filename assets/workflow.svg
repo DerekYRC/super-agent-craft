@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="206" viewBox="0 0 1050 206" role="img" aria-labelledby="title">
+  <title id="title">Clarify → Analyze → Verify</title>
+  <style>
+    .base {fill:#f5f9ff;stroke:#d9e5f3}
+    .icon,.branch,.next {fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .icon {stroke:#075fa4;stroke-width:2.4}
+    .icon rect {fill:#e3effe;stroke:#bcd7f5;stroke-width:1}
+    .branch {stroke:#91b5d7;stroke-width:1.65}
+    .next {stroke:#2585ce;stroke-width:2}
+    .heading {fill:#102f52;font:bold 24px Arial,Helvetica,'PingFang SC','Microsoft YaHei',sans-serif}
+    .skill {fill:#183c62;font:18px Menlo,Consolas,'Liberation Mono',monospace}
+    @media (prefers-color-scheme:dark) {
+      .base {fill:#0d1c30;stroke:#203d5e}
+      .icon {stroke:#77e8fc}
+      .icon rect {fill:#0c3251;stroke:#21567c}
+      .branch {stroke:#39668c}
+      .next {stroke:#50b7f0}
+      .heading {fill:#f2f7ff}
+      .skill {fill:#cbdef6}
+    }
+  </style>
+  <rect class="base" x=".5" y=".5" width="1049" height="205" rx="14"/>
+  <g transform="translate(43 46)">
+    <g class="icon"><rect x="-23" y="-23" width="46" height="46" rx="11"/><circle cx="0" cy="0" r="10"/><circle cx="0" cy="0" r="3"/><path d="M0-14v6M0 8v6M-14 0h6M8 0h6"/></g>
+    <text class="heading" x="38" y="8">Clarify</text>
+    <path class="next" d="M161 0H274m-8-6 8 6-8 6"/>
+    <path class="branch" d="M0 25V45q0 9 10 9h8"/><text class="skill" x="27" y="60">say-it-back</text>
+    <path class="branch" d="M0 25V79q0 9 10 9h8"/><text class="skill" x="27" y="94">first-principles</text>
+  </g>
+  <g transform="translate(365 46)">
+    <g class="icon"><rect x="-23" y="-23" width="46" height="46" rx="11"/><path d="M-8-6v12M-8 0H3q5 0 5-5v-1"/><circle cx="-8" cy="-9" r="3"/><circle cx="-8" cy="9" r="3"/><circle cx="8" cy="-9" r="3"/></g>
+    <text class="heading" x="38" y="8">Analyze</text>
+    <path class="next" d="M161 0H305m-8-6 8 6-8 6"/>
+    <path class="branch" d="M0 25V45q0 9 10 9h8"/><text class="skill" x="27" y="60">trace-flow</text>
+    <path class="branch" d="M0 25V79q0 9 10 9h8"/><text class="skill" x="27" y="94">check-impact</text>
+    <path class="branch" d="M0 25V113q0 9 10 9h8"/><text class="skill" x="27" y="128">check-compatibility</text>
+  </g>
+  <g transform="translate(718 46)">
+    <g class="icon"><rect x="-23" y="-23" width="46" height="46" rx="11"/><path d="m-12 0 7 7 16-16M-3 8l3 3L14-3"/></g>
+    <text class="heading" x="38" y="8">Verify</text>
+
+    <path class="branch" d="M0 25V45q0 9 10 9h8"/><text class="skill" x="27" y="60">prove-it-works</text>
+    <path class="branch" d="M0 25V79q0 9 10 9h8"/><text class="skill" x="27" y="94">check-benchmarks</text>
+    <path class="branch" d="M0 25V113q0 9 10 9h8"/><text class="skill" x="27" y="128">adversarial-review</text>
+  </g>
+</svg>

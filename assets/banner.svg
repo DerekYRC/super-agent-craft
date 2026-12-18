@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="312" viewBox="0 0 1200 312" role="img" aria-labelledby="title desc">
+  <title id="title">Super Agent Craft</title>
+  <desc id="desc">Skills for coding agents, from the first question to the final check.</desc>
+  <defs>
+    <linearGradient id="blueprint" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#061126"/><stop offset=".56" stop-color="#091b36"/><stop offset="1" stop-color="#0a274b"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#2382ef" stop-opacity=".46"/><stop offset=".62" stop-color="#0763ba" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#0763ba" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#061126"/><stop offset=".44" stop-color="#081831" stop-opacity=".97"/>
+      <stop offset=".8" stop-color="#071930" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="mesh" x="0" width="60" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 0 60 34M0 34 60 0" fill="none" stroke="#519dff" stroke-opacity=".23" stroke-width=".9"/>
+    </pattern>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#4098fa"/><stop offset="1" stop-color="#2064ad"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#1e60af"/><stop offset="1" stop-color="#0a3264"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#134985"/><stop offset="1" stop-color="#092044"/>
+    </linearGradient>
+    <linearGradient id="bright" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b3fffc"/><stop offset="1" stop-color="#38e9fa"/>
+    </linearGradient>
+    <g id="module" stroke-linejoin="round" stroke="#7dc4ff" stroke-width="1.55">
+      <path d="M-49 0 0 28V84L-49 56Z" fill="url(#left)"/>
+      <path d="M49 0 0 28V84L49 56Z" fill="url(#right)"/>
+      <path d="M-49 0 0-28 49 0 0 28Z" fill="url(#cap)"/>
+      <path d="M-39 0 0-22 39 0 0 22Z" fill="none" stroke="#d3f6ff" stroke-width="1" stroke-opacity=".27"/>
+    </g>
+    <path id="cross" d="M-7 0H7M0-7V7" fill="none" stroke="#7ad8ff" stroke-width="1.5"/>
+    <g id="model">
+      <g stroke="#6fb9ff" stroke-width="1.05" stroke-dasharray="5 6" fill="none" opacity=".64">
+        <path d="M-360-98 300 276M-300-33 204 253M-292 78 231-218M-408 267 367-172M-296-211 330 144M-330 231 325-140"/>
+        <path d="M0-210V226M-109-135V160M109-160V140M-205 64 0 180 205 64 0-52Z"/>
+      </g>
+      <g stroke="#6baeff" stroke-width="1.1" fill="none" opacity=".6">
+        <path d="M-179 56v45l67 38M146-46l60-34h66M111 77l57 32h159M-163-27l-67-38h-73"/>
+        <path d="M-137 62 0 140 137 62 0-16Z"/>
+      </g>
+      <g fill="#85cfff">
+        <circle cx="-179" cy="56" r="3"/><circle cx="206" cy="-80" r="3"/>
+        <circle cx="168" cy="109" r="3"/><circle cx="-230" cy="-65" r="3"/>
+        <circle cy="140" r="3"/><circle cx="-109" cy="-77" r="2.5"/>
+      </g>
+      <use xlink:href="#cross" x="-190" y="-104"/><use xlink:href="#cross" x="153" y="-107"/>
+      <use xlink:href="#cross" x="-218" y="74"/><use xlink:href="#cross" x="201" y="28"/>
+      <use xlink:href="#module" y="-25"/>
+      <use xlink:href="#module" x="-59" y="8"/><use xlink:href="#module" x="59" y="8"/>
+      <use xlink:href="#module" y="41"/>
+      <use xlink:href="#module" y="-101"/>
+      <use xlink:href="#module" x="-59" y="-68"/><use xlink:href="#module" x="59" y="-68"/>
+      <g transform="translate(0 -35)" stroke="#98feff" stroke-width="1.9" stroke-linejoin="round">
+        <path d="M-49 0 0 28V84L-49 56Z" fill="#087e9e"/>
+        <path d="M49 0 0 28V84L49 56Z" fill="#065276"/>
+        <path d="M-49 0 0-28 49 0 0 28Z" fill="url(#bright)"/>
+        <path d="M-37 24l10 14-10 4m14 8 11 6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+    <clipPath id="bounds"><rect width="1200" height="312" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="1200" height="312" fill="url(#blueprint)"/>
+    <ellipse cx="955" cy="156" rx="405" ry="235" fill="url(#halo)"/>
+    <rect width="1200" height="312" fill="url(#mesh)"/>
+    <g transform="translate(953 156) scale(1)"><use xlink:href="#model"/></g>
+    <rect width="1200" height="312" fill="url(#fade)"/>
+    <g transform="translate(64 61)">
+      <path d="M0 -6 16 -14 32 -6 16 2Z" fill="#73eeff"/>
+      <path d="M0 1 16 9 32 1M0 8 16 16 32 8" fill="none" stroke="#73eeff" stroke-width="2.7"/>
+      <text x="48" y="7" fill="#76eaff" font-family="Menlo,Consolas,monospace" font-weight="bold" font-size="17" letter-spacing="2.4">DEREKYRC / AGENT SKILLS</text>
+    </g>
+    <text x="61" y="157" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="bold" letter-spacing="-3.6" fill="#f4f9ff">Super Agent Craft</text>
+    <g font-family="Arial,Helvetica,'PingFang SC','Microsoft YaHei',sans-serif" font-size="26" fill="#c1d6f2">
+      <text x="64" y="217">Skills for coding agents,</text>
+      <text x="64" y="254">from the first question to the final check.</text>
+    </g>
+  </g>
+</svg>
