@@ -182,11 +182,3 @@ npx skills add DerekYRC/super-agent-craft --skill adversarial-review
 [查看完整指令](skills/adversarial-review/SKILL.md)
 
 </details>
-
-## 添加新的 Skill
-
-创建 `skills/<名称>/SKILL.md`。文件开头的 `name` 与目录名保持一致，在 `description` 中说明用途和适用场景。在仓库根目录运行下面的命令，确认 CLI 能发现新增的 Skill。
-
-```sh
-npx skills add . --list
-```

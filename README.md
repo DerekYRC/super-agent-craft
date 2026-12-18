@@ -182,11 +182,3 @@ npx skills add DerekYRC/super-agent-craft --skill adversarial-review
 [View instructions](skills/adversarial-review/SKILL.md)
 
 </details>
-
-## Add a skill
-
-Create `skills/<name>/SKILL.md`. Match the frontmatter `name` to the directory name and explain when to use the skill in `description`. From the repository root, verify that the CLI discovers it.
-
-```sh
-npx skills add . --list
-```
