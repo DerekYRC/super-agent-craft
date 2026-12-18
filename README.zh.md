@@ -39,10 +39,6 @@ npx skills add DerekYRC/super-agent-craft --skill follow-the-code -a codex -g
 
 ## 按开发阶段选用
 
-<p align="center">
-  <img src="./assets/workflow.zh.svg" alt="明确需求 → 分析改动 → 验证结果。各阶段的 Skill 和示例见下方。" width="100%">
-</p>
-
 每个 Skill 都可以独立使用。展开条目可查看使用场景、示例和安装命令。下方示例采用 Codex 的 `$` 前缀，在 Claude Code 中换成 `/` 即可。
 
 <details>

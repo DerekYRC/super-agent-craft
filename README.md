@@ -39,10 +39,6 @@ npx skills add DerekYRC/super-agent-craft --skill follow-the-code -a codex -g
 
 ## Skills by stage
 
-<p align="center">
-  <img src="./assets/workflow.svg" alt="Clarify the request → Analyze the change → Verify the result. Skills and examples follow." width="100%">
-</p>
-
 Use any skill on its own. Expand a row for a worked example and an install command. The examples use `$` in Codex. In Claude Code, use `/` instead.
 
 <details>
